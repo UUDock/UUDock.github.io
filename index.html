@@ -477,6 +477,90 @@ html[data-theme="dark"] .xm-status.is-error{color:#ff8a7a;}
 }
 .xm-toast[hidden]{display:none;}
 
+/* ---------- 第二版：GitHub 连接 / 仓库操作 / 文件浏览 / 作品上传 ---------- */
+.xm-modal-card.wide{max-width:560px;max-height:calc(100vh - 40px);overflow:auto;}
+.xm-field textarea{
+  width:100%;box-sizing:border-box;min-height:76px;padding:9px 12px;border-radius:3px;resize:vertical;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit;line-height:1.6;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.xm-field select{
+  width:100%;box-sizing:border-box;height:38px;padding:0 10px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit;
+}
+.xm-field textarea:focus,.xm-field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.xm-field input[type="file"]{height:auto;padding:7px 10px;font-size:12.5px;line-height:1.6;cursor:pointer;}
+.xm-form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
+@media (max-width:520px){ .xm-form-row{grid-template-columns:1fr;} }
+.xm-tip{font-size:11.5px;line-height:1.8;}
+.xm-tip a{color:var(--accent);word-break:break-all;}
+.xm-btn-sm{padding:6px 12px;font-size:12.5px;}
+.xm-btn-primary.is-danger{background:#c0392b;border-color:#c0392b;}
+.xm-btn-primary.is-danger:hover{filter:brightness(1.1);}
+.xm-btn-primary.is-danger[disabled]{opacity:.45;cursor:default;transform:none;}
+.xm-mini{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 10px;border-radius:3px;
+  border:1px solid var(--line);background:transparent;color:var(--ink-soft);font-size:12px;font-family:inherit;
+  cursor:pointer;white-space:nowrap;transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.xm-mini:hover{border-color:var(--accent);color:var(--accent);}
+.xm-mini[disabled]{opacity:.5;cursor:default;}
+.xm-mini.is-danger{color:#c0392b;border-color:color-mix(in srgb,#c0392b 32%,var(--line));}
+.xm-mini.is-danger:hover{border-color:#c0392b;color:#c0392b;background:color-mix(in srgb,#c0392b 8%,transparent);}
+html[data-theme="dark"] .xm-mini.is-danger{color:#ff8a7a;border-color:color-mix(in srgb,#ff8a7a 32%,var(--line));}
+html[data-theme="dark"] .xm-mini.is-danger:hover{border-color:#ff8a7a;color:#ff8a7a;}
+.xm-repo-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;}
+.xm-repo-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;}
+.xm-repo-badges{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.xm-repo-owner.is-private{color:#c0392b;border-color:color-mix(in srgb,#c0392b 35%,var(--line));background:transparent;}
+html[data-theme="dark"] .xm-repo-owner.is-private{color:#ff8a7a;border-color:color-mix(in srgb,#ff8a7a 35%,var(--line));}
+.xm-tip-inline{font-size:11.5px;color:var(--muted);line-height:1.6;align-self:center;flex:1 1 200px;}
+.xm-side-gh{
+  display:flex;align-items:center;gap:9px;padding:12px 13px;border:1px solid var(--line);border-radius:5px;
+  background:var(--panel);box-shadow:var(--shadow);
+}
+.xm-gh-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--muted);opacity:.55;}
+.xm-gh-dot.on{background:#2ea043;opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,#2ea043 22%,transparent);}
+.xm-gh-info{flex:1 1 auto;min-width:0;}
+.xm-gh-title{font-size:12.5px;font-weight:600;line-height:1.4;color:var(--ink-soft);word-break:break-word;}
+.xm-gh-sub{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px;}
+.xm-fb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.xm-fb-path{font-family:var(--mono);font-size:11.5px;color:var(--muted);word-break:break-all;line-height:1.6;}
+.xm-fb-path b{color:var(--ink-soft);}
+.xm-fb-body{border:1px solid var(--line);border-radius:5px;max-height:340px;overflow:auto;background:var(--bg);}
+.xm-fb-item{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:transparent;border:0;
+  border-bottom:1px solid var(--line-soft);color:var(--ink-soft);font-size:13px;cursor:pointer;text-align:left;font-family:inherit;
+}
+.xm-fb-item:last-child{border-bottom:0;}
+.xm-fb-item:hover{background:var(--accent-soft);}
+.xm-fb-ico{font-size:14px;line-height:1;flex:0 0 auto;}
+.xm-fb-name{flex:1 1 auto;word-break:break-all;}
+.xm-fb-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap;}
+.xm-fb-loading{padding:28px 16px;text-align:center;font-size:12.5px;color:var(--muted);}
+.xm-fb-filehead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;
+  border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-soft);position:sticky;top:0;background:var(--bg);
+}
+.xm-fb-code{margin:0;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--ink-soft);white-space:pre-wrap;word-break:break-word;}
+.xm-fb-tip{margin:8px 0 0;}
+.xm-work-del{
+  position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;padding:0;
+  border:1px solid rgba(255,255,255,.28);background:rgba(20,20,22,.55);color:#fff;font-size:15px;line-height:1;
+  cursor:pointer;opacity:0;transition:opacity .2s ease,background .2s ease;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.xm-work:hover .xm-work-del,.xm-work-del:focus-visible{opacity:1;}
+.xm-work-del:hover{background:rgba(192,57,43,.88);}
+@media (hover:none){ .xm-work-del{opacity:1;} }
+.xm-work-local{
+  position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  padding:3px 8px;border-radius:999px;color:#fff;background:rgba(192,57,43,.82);
+}
+.xm-work-preview{margin:0 0 12px;border:1px solid var(--line);border-radius:4px;overflow:hidden;aspect-ratio:16/10;background:var(--bg);}
+.xm-work-preview[hidden]{display:none;}
+.xm-work-preview img{width:100%;height:100%;object-fit:cover;display:block;}
+@media (max-width:900px){ .xm-side-gh{order:10;} }
+
 </style>
 </head>
 <body>
@@ -877,9 +961,17 @@ html[data-theme="dark"] .xm-status.is-error{color:#ff8a7a;}
           <span class="xm-ico" aria-hidden="true">▣</span><span>我的仓库</span><em id="xmSideRepoCount">—</em>
         </button>
         <button class="xm-side-item" id="xmSideWorks" type="button" data-pane="works">
-          <span class="xm-ico" aria-hidden="true">◆</span><span>我的作品</span><em>4</em>
+          <span class="xm-ico" aria-hidden="true">◆</span><span>我的作品</span><em id="xmSideWorkCount">4</em>
         </button>
       </nav>
+      <div class="xm-side-gh" id="xmSideGh">
+        <span class="xm-gh-dot" id="xmGhDot" aria-hidden="true"></span>
+        <div class="xm-gh-info">
+          <div class="xm-gh-title" id="xmGhLabel">GitHub 未连接</div>
+          <div class="xm-gh-sub" id="xmGhSub">连接后可站内管理仓库、发布作品</div>
+        </div>
+        <button class="xm-mini" id="xmGhBtn" type="button">连接</button>
+      </div>
       <div class="xm-side-foot">
         <button class="xm-btn-ghost" id="xmBackHome" type="button">← 返回首页</button>
         <button class="xm-btn-ghost" id="xmSideLogout" type="button">退出登录</button>
@@ -891,7 +983,7 @@ html[data-theme="dark"] .xm-status.is-error{color:#ff8a7a;}
       <section class="xm-pane" id="xmPaneRepos" hidden aria-label="我的仓库">
         <header class="xm-pane-head">
           <h2>我的仓库</h2>
-          <p>通过 GitHub 公开接口实时读取 <b>UUDock</b> 与 <b>Mr-oneuserload-rain</b> 的仓库，无需配置密钥。</p>
+          <p>与 GitHub 实时同步：未连接时只读公开仓库；在左侧「连接 GitHub」后，可在站内新建 / 编辑描述 / 删除仓库、浏览文件，无需再切到 GitHub 操作。</p>
         </header>
         <div class="xm-toolbar">
           <input id="xmRepoSearch" type="search" placeholder="搜索仓库名称或描述…" aria-label="搜索仓库">
@@ -901,6 +993,7 @@ html[data-theme="dark"] .xm-status.is-error{color:#ff8a7a;}
             <option value="stars">按星标</option>
           </select>
           <button id="xmRepoRefresh" type="button" class="xm-btn-ghost">刷新</button>
+          <button id="xmRepoNew" type="button" class="xm-btn-primary xm-btn-sm">＋ 新建仓库</button>
         </div>
         <div class="xm-status" id="xmRepoStatus">正在读取 GitHub 仓库…</div>
         <div class="xm-repos" id="xmRepoList" aria-live="polite"></div>
@@ -910,8 +1003,12 @@ html[data-theme="dark"] .xm-status.is-error{color:#ff8a7a;}
       <section class="xm-pane" id="xmPaneWorks" hidden aria-label="我的作品">
         <header class="xm-pane-head">
           <h2>我的作品</h2>
-          <p>每个作品一张卡片：封面图加文字说明，点击卡片右下角链接可查看详情。</p>
+          <p>每个作品一张卡片：封面图加文字描述与跳转链接。点击右上角「＋ 添加作品」可上传本地图片、填写描述和链接。</p>
         </header>
+        <div class="xm-toolbar">
+          <button id="xmWorkAdd" type="button" class="xm-btn-primary xm-btn-sm">＋ 添加作品</button>
+          <span class="xm-tip-inline">连接 GitHub 后发布的作品会写入仓库，所有访客可见；未连接时只保存在本机浏览器。</span>
+        </div>
         <div class="xm-works" id="xmWorksGrid"></div>
       </section>
     </div>
@@ -927,17 +1024,29 @@ window.XM_COVERS = {
 </script>
 
 <script>
-/* ===================== 工作台 / 登录（新增模块） ===================== */
+/* ===================== 工作台 / 登录 / GitHub 同步（新增模块） ===================== */
 (function(){
   'use strict';
   var SESSION_KEY = 'xm_session_v1';
   var REPO_CACHE_KEY = 'xm_repos_v1';
+  var TOKEN_KEY = 'xm_gh_token_v1';
+  var GH_LOGIN_KEY = 'xm_gh_login_v1';
+  var LOCAL_WORKS_KEY = 'xm_local_works_v1';
+  var GH_API = window.XM_GH_API || 'https://api.github.com';
+  var WORK_REPO = 'UUDock/UUDock.github.io';
+  var ORG = 'UUDock';
   var OWNERS = [
     { name: 'UUDock', type: '组织' },
     { name: 'Mr-oneuserload-rain', type: '个人' }
   ];
+  var TEXT_EXT = ['txt','md','markdown','html','htm','css','js','mjs','json','xml','svg','yml','yaml','py','java','c','h','cpp','hpp','cs','go','rs','sh','bat','ps1','toml','ini','cfg','csv','sql','php','ts','vue','jsx','tsx','gitignore','nojekyll'];
 
-  var state = { session: null, pane: 'repos', open: false, repos: null, reposAt: 0, loaded: false };
+  var state = {
+    session: null, pane: 'repos', open: false,
+    repos: null, reposAt: 0, loaded: false,
+    token: '', ghLogin: '',
+    works: { server: null, local: [], loaded: false, loading: false }
+  };
 
   function $(id){ return document.getElementById(id); }
   function esc(v){
@@ -957,6 +1066,12 @@ window.XM_COVERS = {
   }
   function writeCache(key, val){
     try { sessionStorage.setItem(key, JSON.stringify(val)); } catch(e){}
+  }
+  function lsGet(key, backup){
+    try { var v = localStorage.getItem(key); return v == null ? backup : v; } catch(e){ return backup; }
+  }
+  function lsSet(key, val){
+    try { if (val == null) localStorage.removeItem(key); else localStorage.setItem(key, val); return true; } catch(e){ return false; }
   }
   function initial(name){
     var n = String(name || 'U').trim();
@@ -997,6 +1112,50 @@ window.XM_COVERS = {
     };
     return map[lang] || '#8b8b8b';
   }
+  function b64enc(str){
+    var bytes = new TextEncoder().encode(str), bin = '', i;
+    for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function ghErrText(err){
+    var st = err && err.status;
+    if (st === 401) return '授权失败：Token 无效或已过期，请重新连接 GitHub';
+    if (st === 403) return '没有权限执行该操作（检查 Token 权限范围，或稍后重试）';
+    if (st === 404) return '仓库或文件不存在（或 Token 无权访问）';
+    if (st === 422) return '提交被拒绝：参数不合法（可能重名或名称不符合规则）';
+    return (err && err.message) || '请求失败';
+  }
+
+  /* ---------- GitHub API ---------- */
+  function ghApi(method, url, body, extraHeaders){
+    var headers = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (state.token) headers.Authorization = 'Bearer ' + state.token;
+    if (extraHeaders) { for (var k in extraHeaders) headers[k] = extraHeaders[k]; }
+    var opt = { method: method, headers: headers };
+    if (body !== undefined){ headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch(url, opt).then(function(res){
+      var ct = res.headers.get('content-type') || '';
+      var parse = ct.indexOf('json') >= 0 ? res.json().catch(function(){ return null; }) : res.text();
+      return parse.then(function(data){
+        if (!res.ok){
+          var msg = (data && data.message) ? data.message : ('HTTP ' + res.status);
+          var err = new Error(msg); err.status = res.status; throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function ghRaw(full, path){
+    var url = GH_API + '/repos/' + full + '/contents/' + path.split('/').map(encodeURIComponent).join('/');
+    var headers = { 'Accept': 'application/vnd.github.raw+json' };
+    if (state.token) headers.Authorization = 'Bearer ' + state.token;
+    return fetch(url, { headers: headers }).then(function(res){
+      if (!res.ok){
+        var err = new Error('HTTP ' + res.status); err.status = res.status; throw err;
+      }
+      return res.text();
+    });
+  }
 
   /* ---------- toast ---------- */
   var toastTimer = null;
@@ -1013,7 +1172,39 @@ window.XM_COVERS = {
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.hidden = true; }, 2600);
+    toastTimer = setTimeout(function(){ el.hidden = true; }, 3000);
+  }
+
+  /* ---------- 通用弹窗 ---------- */
+  function dialog(inner, wide, onBind){
+    var wrap = document.createElement('div');
+    wrap.className = 'xm-modal';
+    wrap.innerHTML = '<div class="xm-modal-card' + (wide ? ' wide' : '') + '" role="document">' + inner + '</div>';
+    document.body.appendChild(wrap);
+    function onKey(e){ if (e.key === 'Escape') close(); }
+    function close(){
+      document.removeEventListener('keydown', onKey);
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', function(e){
+      if (e.target === wrap) { close(); return; }
+      if (e.target.closest && e.target.closest('[data-close]')) close();
+    });
+    if (onBind) onBind(wrap, close);
+    var f = wrap.querySelector('input:not([type=file]),textarea,select');
+    if (f) { try { f.focus(); } catch(e){} }
+    return { el: wrap, close: close };
+  }
+  function dlgHead(mono, title, sub){
+    return '<div class="xm-modal-head"><span class="xm-mono xm-accent">' + esc(mono) + '</span>' +
+      '<button class="xm-x" data-close type="button" aria-label="关闭">×</button></div>' +
+      '<h3>' + esc(title) + '</h3>' + (sub ? '<p class="xm-modal-sub">' + sub + '</p>' : '');
+  }
+  function setErr(el, msg){
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
   }
 
   /* ---------- 顶部导航（登录 / 工作台 / 登出） ---------- */
@@ -1075,6 +1266,83 @@ window.XM_COVERS = {
     toast(name ? '已退出登录：' + name : '已退出登录');
   }
 
+  /* ---------- GitHub 连接 ---------- */
+  function renderSideGh(){
+    var label = $('xmGhLabel'), sub = $('xmGhSub'), btn = $('xmGhBtn'), dot = $('xmGhDot');
+    if (!label) return;
+    if (state.token){
+      label.textContent = 'GitHub 已连接' + (state.ghLogin ? ' · @' + state.ghLogin : '');
+      if (sub) sub.textContent = '令牌仅保存在本机浏览器';
+      if (btn) btn.textContent = '断开';
+      if (dot) dot.classList.add('on');
+    } else {
+      label.textContent = 'GitHub 未连接';
+      if (sub) sub.textContent = '连接后可站内管理仓库、发布作品';
+      if (btn) btn.textContent = '连接';
+      if (dot) dot.classList.remove('on');
+    }
+  }
+  function disconnectGh(){
+    state.token = '';
+    state.ghLogin = '';
+    lsSet(TOKEN_KEY, null);
+    lsSet(GH_LOGIN_KEY, null);
+    renderSideGh();
+    toast('已断开 GitHub 连接');
+    if (state.open && state.pane === 'repos') loadRepos(true);
+  }
+  function openGhDialog(){
+    if (state.token){
+      dialog(dlgHead('GitHub Sync', 'GitHub 已连接',
+        '当前令牌：<b>' + esc('@' + (state.ghLogin || '已连接')) + '</b>。你可以直接断开连接，或粘贴新的令牌替换。') +
+        '<div class="xm-modal-foot"><button class="xm-btn-ghost" data-close type="button">关闭</button>' +
+        '<button class="xm-btn-ghost" id="xmGhDisconnect" type="button">断开连接</button></div>',
+        false, function(wrap, close){
+          wrap.querySelector('#xmGhDisconnect').addEventListener('click', function(){ close(); disconnectGh(); });
+        });
+      return;
+    }
+    dialog(dlgHead('GitHub Sync', '连接你的 GitHub',
+      '站内「新建 / 编辑 / 删除仓库」「添加作品并发布」需要 GitHub 授权。请生成一个 <b>Fine-grained token（细粒度令牌）</b>，令牌只保存在当前浏览器 localStorage，请求直接从浏览器发往 GitHub。') +
+      '<label class="xm-field" for="xmGhToken"><span>Personal Access Token</span>' +
+        '<input id="xmGhToken" type="password" autocomplete="off" placeholder="github_pat_… 或 ghp_…"></label>' +
+      '<p class="xm-modal-sub xm-tip">快捷创建：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">github.com/settings/personal-access-tokens/new</a><br>' +
+        '建议权限：Repository access → 选择 <b>UUDock/UUDock.github.io</b> 及你的仓库；Permissions → <b>Contents: Read and write</b>（发布作品、改描述）、<b>Administration: Read and write</b>（新建 / 删除仓库）。</p>' +
+      '<p class="xm-err" id="xmGhErr" hidden></p>' +
+      '<div class="xm-modal-foot"><button class="xm-btn-ghost" data-close type="button">取消</button>' +
+        '<button class="xm-btn-primary" id="xmGhSave" type="button">验证并连接</button></div>',
+      false, function(wrap, close){
+        var btn = wrap.querySelector('#xmGhSave'), inp = wrap.querySelector('#xmGhToken'), err = wrap.querySelector('#xmGhErr');
+        function go(){
+          var t = (inp.value || '').trim();
+          if (!t){ setErr(err, '请粘贴 Token'); inp.focus(); return; }
+          btn.disabled = true; btn.textContent = '验证中…';
+          setErr(err, '');
+          fetch(GH_API + '/user', { headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + t } })
+            .then(function(res){
+              if (!res.ok) throw new Error(res.status === 401 ? 'Token 无效或已过期' : ('验证失败（HTTP ' + res.status + '）'));
+              return res.json();
+            })
+            .then(function(u){
+              state.token = t;
+              state.ghLogin = u.login || '';
+              lsSet(TOKEN_KEY, t);
+              lsSet(GH_LOGIN_KEY, state.ghLogin);
+              close();
+              renderSideGh();
+              toast('已连接 GitHub：' + state.ghLogin);
+              if (state.open) { state.loaded = false; loadRepos(true); if (state.pane === 'works') { state.works.loaded = false; loadWorks(); } }
+            })
+            .catch(function(e){
+              btn.disabled = false; btn.textContent = '验证并连接';
+              setErr(err, (e && e.message) || '连接失败，请检查网络');
+            });
+        }
+        btn.addEventListener('click', go);
+        inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); go(); } });
+      });
+  }
+
   /* ---------- 工作台 ---------- */
   function renderSide(){
     var name = state.session ? state.session.name : '';
@@ -1085,6 +1353,9 @@ window.XM_COVERS = {
     $('xmSideRepos').setAttribute('aria-current', state.pane === 'repos' ? 'page' : 'false');
     $('xmSideWorks').setAttribute('aria-current', state.pane === 'works' ? 'page' : 'false');
     $('xmSideRepoCount').textContent = state.repos ? String(state.repos.length) : '—';
+    var wc = $('xmSideWorkCount');
+    if (wc) wc.textContent = String(worksList().length);
+    renderSideGh();
   }
   function setHash(hash){
     try { history.replaceState(null, '', location.pathname + location.search + hash); } catch(e){}
@@ -1094,6 +1365,7 @@ window.XM_COVERS = {
     state.open = true;
     $('xmWorkspace').hidden = false;
     document.body.classList.add('xm-ws-open');
+    renderSide();
     switchPane(pane === 'works' ? 'works' : 'repos');
     window.scrollTo(0, 0);
   }
@@ -1117,20 +1389,58 @@ window.XM_COVERS = {
     } else {
       $('xmSideRepos').classList.remove('is-active');
       renderWorks();
+      if (!state.works.loaded && !state.works.loading) loadWorks();
     }
     window.scrollTo(0, 0);
   }
 
-  /* ---------- 我的仓库：GitHub 公开接口 ---------- */
+  /* ---------- 我的仓库：GitHub 接口 ---------- */
+  function mapRepo(r, ownerFallback, ownerTypeFallback){
+    var owner = (r.owner && r.owner.login) ? r.owner.login : (ownerFallback || '');
+    var isOrg = (r.owner && r.owner.type) ? (r.owner.type === 'Organization') : (ownerTypeFallback === '组织' || owner === 'UUDock');
+    return {
+      name: r.name,
+      full: r.full_name || (owner + '/' + r.name),
+      html_url: r.html_url,
+      description: r.description || '',
+      language: r.language || '',
+      stars: r.stargazers_count || 0,
+      forks: r.forks_count || 0,
+      updated_at: r.updated_at || '',
+      archived: !!r.archived,
+      isPrivate: !!r.private,
+      owner: owner,
+      ownerType: isOrg ? '组织' : '个人'
+    };
+  }
+  function fetchReposAnon(){
+    return Promise.all(OWNERS.map(function(owner){
+      var url = GH_API + '/users/' + encodeURIComponent(owner.name) + '/repos?per_page=100&sort=updated';
+      return ghApi('GET', url)
+        .then(function(arr){
+          if (!Array.isArray(arr)) throw new Error('返回数据格式异常');
+          return arr.map(function(r){ return mapRepo(r, owner.name, owner.type); });
+        })
+        .catch(function(err){
+          var msg = err && err.status === 403 ? '接口访问受限（可能触发了匿名访问频率限制），请稍后点「刷新」重试' : ((err && err.message) || '网络异常');
+          return { __error: true, owner: owner.name, message: msg };
+        });
+    })).then(function(results){
+      var ok = [], failed = [];
+      results.forEach(function(r){ if (r.__error) failed.push(r); else ok = ok.concat(r); });
+      return { repos: ok, failed: failed };
+    });
+  }
   function loadRepos(force){
     var status = $('xmRepoStatus');
     var list = $('xmRepoList');
-    if (!force){
+    if (!force && !state.token){
       var cached = readCache(REPO_CACHE_KEY);
       if (cached && cached.ts && Array.isArray(cached.repos) && (Date.now() - cached.ts) < 10 * 60 * 1000){
         state.repos = cached.repos;
         state.reposAt = cached.ts;
         state.loaded = true;
+        renderSide();
         renderRepos();
         return;
       }
@@ -1140,67 +1450,49 @@ window.XM_COVERS = {
     list.innerHTML = '<div class="xm-skel" aria-hidden="true"><i></i><i></i><i></i></div>';
     $('xmRepoRefresh').disabled = true;
 
-    Promise.all(OWNERS.map(function(owner){
-      var url = 'https://api.github.com/users/' + encodeURIComponent(owner.name) + '/repos?per_page=100&sort=updated';
-      return fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
-        .then(function(res){
-          if (!res.ok){
-            if (res.status === 403) throw new Error('接口访问受限（可能触发了匿名访问频率限制），请稍后点「刷新」重试');
-            throw new Error('请求失败（HTTP ' + res.status + '）');
-          }
-          return res.json();
-        })
+    var task;
+    if (state.token){
+      task = ghApi('GET', GH_API + '/user/repos?per_page=100&sort=updated&affiliation=owner,organization_member')
         .then(function(arr){
           if (!Array.isArray(arr)) throw new Error('返回数据格式异常');
-          return arr.map(function(r){
-            return {
-              name: r.name,
-              html_url: r.html_url,
-              description: r.description || '',
-              language: r.language || '',
-              stars: r.stargazers_count || 0,
-              forks: r.forks_count || 0,
-              updated_at: r.updated_at || '',
-              archived: !!r.archived,
-              owner: owner.name,
-              ownerType: owner.type
-            };
-          });
-        })
-        .catch(function(err){
-          return { __error: true, owner: owner.name, message: (err && err.message) || '网络异常' };
+          return { repos: arr.map(function(r){ return mapRepo(r); }), failed: [] };
         });
-    })).then(function(results){
+    } else {
+      task = fetchReposAnon();
+    }
+    task.then(function(result){
       $('xmRepoRefresh').disabled = false;
-      var okParts = results.filter(function(r){ return !r.__error; });
-      var failed = results.filter(function(r){ return r.__error; });
-      var repos = [].concat.apply([], okParts).sort(function(a, b){
+      var repos = result.repos.sort(function(a, b){
         return new Date(b.updated_at) - new Date(a.updated_at);
       });
-      if (!repos.length){
+      var failed = result.failed || [];
+      if (!repos.length && failed.length){
         state.repos = null;
         state.loaded = true;
         renderSide();
         status.className = 'xm-status is-error';
-        status.textContent = failed.length
-          ? '仓库读取失败：' + failed.map(function(f){ return f.owner + '（' + f.message + '）'; }).join('；')
-          : '没有读取到仓库数据';
+        status.textContent = '仓库读取失败：' + failed.map(function(f){ return f.owner + '（' + f.message + '）'; }).join('；');
         list.innerHTML = '<div class="xm-empty">暂时无法读取仓库。<br>请检查网络后点击「刷新」重试。</div>';
         return;
       }
       state.repos = repos;
       state.reposAt = Date.now();
       state.loaded = true;
-      writeCache(REPO_CACHE_KEY, { ts: state.reposAt, repos: repos });
+      if (!state.token) writeCache(REPO_CACHE_KEY, { ts: state.reposAt, repos: repos });
       renderSide();
       renderRepos(failed);
     }).catch(function(err){
       $('xmRepoRefresh').disabled = false;
       state.loaded = true;
       status.className = 'xm-status is-error';
-      status.textContent = '仓库读取失败：' + ((err && err.message) || '未知错误');
+      status.textContent = '仓库读取失败：' + ghErrText(err);
       list.innerHTML = '<div class="xm-empty">加载失败，请点击「刷新」重试。</div>';
     });
+  }
+  function findRepo(full){
+    var arr = state.repos || [];
+    for (var i = 0; i < arr.length; i++){ if (arr[i].full === full) return arr[i]; }
+    return null;
   }
   function renderRepos(failed){
     var list = $('xmRepoList');
@@ -1218,8 +1510,10 @@ window.XM_COVERS = {
     else if (sort === 'stars') view.sort(function(a, b){ return (b.stars - a.stars) || (new Date(b.updated_at) - new Date(a.updated_at)); });
     else view.sort(function(a, b){ return new Date(b.updated_at) - new Date(a.updated_at); });
 
-    var ownersText = OWNERS.map(function(o){ return o.name; }).join(' 与 ');
-    var base = '共 ' + repos.length + ' 个仓库 · 来自 ' + ownersText + ' · 更新于 ' + clock(state.reposAt);
+    var ownersText = state.token
+      ? ('已连接 @' + (state.ghLogin || 'GitHub') + ' · 含私有仓库')
+      : ('来自 ' + OWNERS.map(function(o){ return o.name; }).join(' 与 '));
+    var base = '共 ' + repos.length + ' 个仓库 · ' + ownersText + ' · 更新于 ' + clock(state.reposAt);
     if (failed && failed.length){
       status.className = 'xm-status is-error';
       status.textContent = base + ' · 部分账号读取失败：' + failed.map(function(f){ return f.owner + '（' + f.message + '）'; }).join('；');
@@ -1228,7 +1522,7 @@ window.XM_COVERS = {
       status.textContent = base;
     }
     if (!view.length){
-      list.innerHTML = '<div class="xm-empty">没有找到匹配「' + esc(q) + '」的仓库，换个关键词试试。</div>';
+      list.innerHTML = '<div class="xm-empty">' + (q ? '没有找到匹配「' + esc(q) + '」的仓库，换个关键词试试。' : '还没有仓库，点击「＋ 新建仓库」创建一个。') + '</div>';
       return;
     }
     list.innerHTML = view.map(function(r){
@@ -1243,21 +1537,236 @@ window.XM_COVERS = {
         '<article class="xm-repo">' +
           '<div class="xm-repo-top">' +
             '<a class="xm-repo-name" href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + '</a>' +
-            '<span class="' + ownerCls + '">' + esc(r.ownerType) + ' · ' + esc(r.owner) + '</span>' +
+            '<span class="xm-repo-badges">' +
+              (r.isPrivate ? '<span class="xm-repo-owner is-private">私有</span>' : '') +
+              '<span class="' + ownerCls + '">' + esc(r.ownerType) + ' · ' + esc(r.owner) + '</span>' +
+            '</span>' +
           '</div>' +
           desc +
-          '<div class="xm-repo-meta">' +
-            lang +
-            '<span>★ ' + fmtNum(r.stars) + ' 星标</span>' +
-            '<span>⑂ ' + fmtNum(r.forks) + ' 复刻</span>' +
-            '<span>更新于 ' + timeAgo(r.updated_at) + '</span>' +
-            (r.archived ? '<span class="xm-repo-flag">已归档</span>' : '') +
+          '<div class="xm-repo-bottom">' +
+            '<div class="xm-repo-meta">' +
+              lang +
+              '<span>★ ' + fmtNum(r.stars) + ' 星标</span>' +
+              '<span>⑂ ' + fmtNum(r.forks) + ' 复刻</span>' +
+              '<span>更新于 ' + timeAgo(r.updated_at) + '</span>' +
+              (r.archived ? '<span class="xm-repo-flag">已归档</span>' : '') +
+            '</div>' +
+            '<div class="xm-repo-actions">' +
+              '<button class="xm-mini" type="button" data-repo-files="' + esc(r.full) + '">浏览文件</button>' +
+              '<button class="xm-mini" type="button" data-repo-edit="' + esc(r.full) + '">编辑描述</button>' +
+              '<button class="xm-mini is-danger" type="button" data-repo-del="' + esc(r.full) + '">删除</button>' +
+            '</div>' +
           '</div>' +
         '</article>';
     }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('[data-repo-files]'), function(b){
+      b.addEventListener('click', function(){ var r = findRepo(b.getAttribute('data-repo-files')); if (r) openRepoFiles(r); });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-repo-edit]'), function(b){
+      b.addEventListener('click', function(){
+        var r = findRepo(b.getAttribute('data-repo-edit'));
+        if (!r) return;
+        if (!state.token){ toast('请先连接 GitHub'); openGhDialog(); return; }
+        openEditRepoDialog(r);
+      });
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('[data-repo-del]'), function(b){
+      b.addEventListener('click', function(){
+        var r = findRepo(b.getAttribute('data-repo-del'));
+        if (!r) return;
+        if (!state.token){ toast('请先连接 GitHub'); openGhDialog(); return; }
+        openDeleteRepoDialog(r);
+      });
+    });
   }
 
-  /* ---------- 我的作品：卡片（封面图 + 文字） ---------- */
+  /* ---------- 仓库：新建 / 编辑描述 / 删除 / 浏览文件 ---------- */
+  function openNewRepoDialog(){
+    if (!state.token){ toast('请先连接 GitHub'); openGhDialog(); return; }
+    var personal = state.ghLogin || 'Mr-oneuserload-rain';
+    dialog(dlgHead('Repository', '新建仓库', '会直接在 GitHub 上创建仓库，并自动同步到两侧。') +
+      '<form id="xmNewRepoForm" novalidate>' +
+      '<div class="xm-form-row">' +
+        '<label class="xm-field" for="xmNewOwner"><span>归属</span><select id="xmNewOwner">' +
+          '<option value="personal">个人 · ' + esc(personal) + '</option>' +
+          '<option value="org">组织 · ' + esc(ORG) + '</option>' +
+        '</select></label>' +
+        '<label class="xm-field" for="xmNewVis"><span>可见性</span><select id="xmNewVis">' +
+          '<option value="public">公开（Public）</option><option value="private">私有（Private）</option>' +
+        '</select></label>' +
+      '</div>' +
+      '<label class="xm-field" for="xmNewName"><span>仓库名称 *</span>' +
+        '<input id="xmNewName" maxlength="100" placeholder="my-project" autocomplete="off"></label>' +
+      '<label class="xm-field" for="xmNewDesc"><span>描述（可选）</span>' +
+        '<textarea id="xmNewDesc" maxlength="350" placeholder="一句话介绍这个仓库…"></textarea></label>' +
+      '<p class="xm-err" id="xmNewErr" hidden></p>' +
+      '<div class="xm-modal-foot"><button type="button" class="xm-btn-ghost" data-close>取消</button>' +
+        '<button type="submit" class="xm-btn-primary" id="xmNewSave">创建仓库</button></div></form>',
+      false, function(wrap, close){
+        var form = wrap.querySelector('#xmNewRepoForm'), btn = wrap.querySelector('#xmNewSave'), err = wrap.querySelector('#xmNewErr');
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          var name = (wrap.querySelector('#xmNewName').value || '').trim();
+          var desc = (wrap.querySelector('#xmNewDesc').value || '').trim();
+          var ownerKind = wrap.querySelector('#xmNewOwner').value;
+          var priv = wrap.querySelector('#xmNewVis').value === 'private';
+          if (!/^[A-Za-z0-9._-]{1,100}$/.test(name)){ setErr(err, '仓库名称只能包含字母、数字、点、下划线和连字符'); return; }
+          btn.disabled = true; btn.textContent = '创建中…'; setErr(err, '');
+          var url = ownerKind === 'org' ? GH_API + '/orgs/' + ORG + '/repos' : GH_API + '/user/repos';
+          ghApi('POST', url, { name: name, description: desc, private: priv })
+            .then(function(){
+              close();
+              toast('仓库已创建：' + name);
+              loadRepos(true);
+            })
+            .catch(function(er){
+              btn.disabled = false; btn.textContent = '创建仓库';
+              setErr(err, ghErrText(er) + (ownerKind === 'org' ? '（组织建仓需要 Token 具备该组织的 Administration 权限）' : ''));
+            });
+        });
+      });
+  }
+  function openEditRepoDialog(repo){
+    dialog(dlgHead('Repository', '编辑仓库描述', '<b>' + esc(repo.full) + '</b>') +
+      '<label class="xm-field" for="xmDescInput"><span>描述（最多 350 字）</span>' +
+        '<textarea id="xmDescInput" maxlength="350" placeholder="简单介绍一下这个仓库…">' + esc(repo.description || '') + '</textarea></label>' +
+      '<p class="xm-err" id="xmDescErr" hidden></p>' +
+      '<div class="xm-modal-foot"><button type="button" class="xm-btn-ghost" data-close>取消</button>' +
+        '<button type="button" class="xm-btn-primary" id="xmDescSave">保存</button></div>',
+      false, function(wrap, close){
+        var btn = wrap.querySelector('#xmDescSave'), err = wrap.querySelector('#xmDescErr');
+        btn.addEventListener('click', function(){
+          var desc = (wrap.querySelector('#xmDescInput').value || '').trim();
+          btn.disabled = true; btn.textContent = '保存中…'; setErr(err, '');
+          ghApi('PATCH', GH_API + '/repos/' + repo.full, { description: desc })
+            .then(function(){
+              repo.description = desc;
+              close();
+              toast('描述已更新');
+              renderRepos();
+            })
+            .catch(function(er){
+              btn.disabled = false; btn.textContent = '保存';
+              setErr(err, ghErrText(er));
+            });
+        });
+      });
+  }
+  function openDeleteRepoDialog(repo){
+    dialog(dlgHead('Repository', '删除仓库', '将永久删除 GitHub 上的 <b>' + esc(repo.full) + '</b>，操作不可恢复。请先在下框输入仓库名确认。') +
+      '<label class="xm-field" for="xmDelConfirm"><span>输入仓库名 ' + esc(repo.name) + ' 确认</span>' +
+        '<input id="xmDelConfirm" autocomplete="off" placeholder="' + esc(repo.name) + '"></label>' +
+      '<p class="xm-err" id="xmDelErr" hidden></p>' +
+      '<div class="xm-modal-foot"><button type="button" class="xm-btn-ghost" data-close>取消</button>' +
+        '<button type="button" class="xm-btn-primary is-danger" id="xmDelRepoBtn" disabled>永久删除</button></div>',
+      false, function(wrap, close){
+        var btn = wrap.querySelector('#xmDelRepoBtn'), inp = wrap.querySelector('#xmDelConfirm'), err = wrap.querySelector('#xmDelErr');
+        inp.addEventListener('input', function(){
+          btn.disabled = (inp.value || '').trim() !== repo.name;
+        });
+        btn.addEventListener('click', function(){
+          if (btn.disabled) return;
+          btn.disabled = true; btn.textContent = '删除中…'; setErr(err, '');
+          ghApi('DELETE', GH_API + '/repos/' + repo.full)
+            .then(function(){
+              close();
+              toast('仓库已删除：' + repo.full);
+              loadRepos(true);
+            })
+            .catch(function(er){
+              btn.textContent = '永久删除'; btn.disabled = false;
+              setErr(err, ghErrText(er));
+            });
+        });
+      });
+  }
+  function openRepoFiles(repo){
+    var inner =
+      dlgHead('Repository Mirror', repo.full, '') +
+      '<div class="xm-fb-bar"><span class="xm-fb-path" id="xmFbPath"></span>' +
+        '<button class="xm-mini" id="xmFbUp" type="button" hidden>↑ 上一级</button></div>' +
+      '<div class="xm-fb-body" id="xmFbBody"></div>' +
+      '<p class="xm-modal-sub xm-tip xm-fb-tip">内容实时读取自 GitHub（私有仓库需要已连接 Token）。</p>' +
+      '<div class="xm-modal-foot"><a class="xm-btn-ghost" href="' + esc(repo.html_url) + '" target="_blank" rel="noopener noreferrer">在 GitHub 打开</a>' +
+        '<button class="xm-btn-ghost" data-close type="button">关闭</button></div>';
+    var path = '';
+    var d = dialog(inner, true, function(wrap, close){
+      var body = wrap.querySelector('#xmFbBody'), pathEl = wrap.querySelector('#xmFbPath'), upBtn = wrap.querySelector('#xmFbUp');
+      function encPath(p){ return p.split('/').map(encodeURIComponent).join('/'); }
+      function renderPath(){
+        pathEl.innerHTML = '<b>' + esc(repo.name) + '</b>' + (path ? ' / ' + esc(path) : '') + '';
+        upBtn.hidden = !path;
+      }
+      function showText(name, text){
+        body.innerHTML = '<div class="xm-fb-filehead"><span>📄 ' + esc(name) + '</span>' +
+          '<button class="xm-mini" id="xmFbBack" type="button">← 返回列表</button></div>' +
+          '<pre class="xm-fb-code">' + esc(text) + '</pre>';
+        body.querySelector('#xmFbBack').addEventListener('click', function(){ load(path); });
+      }
+      function openFile(entry){
+        var ext = (entry.name.split('.').pop() || '').toLowerCase();
+        if (entry.size && entry.size > 200 * 1024){ toast('文件超过 200KB，请点「在 GitHub 打开」查看'); return; }
+        if (TEXT_EXT.indexOf(ext) < 0 && entry.name.indexOf('.') >= 0){
+          toast('该类型暂不支持站内预览，请点「在 GitHub 打开」查看');
+          return;
+        }
+        body.innerHTML = '<div class="xm-fb-loading">正在读取文件…</div>';
+        ghRaw(repo.full, path ? (path + '/' + entry.name) : entry.name)
+          .then(function(txt){ showText(entry.name, txt); })
+          .catch(function(er){
+            body.innerHTML = '<div class="xm-empty">读取失败：' + esc(ghErrText(er)) + '</div>';
+          });
+      }
+      function load(p){
+        path = p || '';
+        renderPath();
+        body.innerHTML = '<div class="xm-fb-loading">正在读取目录…</div>';
+        var url = GH_API + '/repos/' + repo.full + '/contents/' + encPath(path);
+        ghApi('GET', url).then(function(data){
+          if (!Array.isArray(data)){
+            // 单文件
+            openFile({ name: (data && data.name) || '', size: data && data.size, path: data && data.path });
+            return;
+          }
+          if (!data.length){ body.innerHTML = '<div class="xm-empty">空目录</div>'; return; }
+          data.sort(function(a, b){
+            if (a.type !== b.type) return a.type === 'dir' ? -1 : 1;
+            return a.name.localeCompare(b.name);
+          });
+          body.innerHTML = data.map(function(e, i){
+            var isDir = e.type === 'dir';
+            return '<button class="xm-fb-item" type="button" data-i="' + i + '">' +
+              '<span class="xm-fb-ico">' + (isDir ? '📁' : '📄') + '</span>' +
+              '<span class="xm-fb-name">' + esc(e.name) + '</span>' +
+              '<span class="xm-fb-meta">' + (isDir ? '目录' : (e.size != null ? (e.size < 1024 ? e.size + ' B' : (e.size / 1024).toFixed(1) + ' KB') : '')) + '</span>' +
+            '</button>';
+          }).join('');
+          Array.prototype.forEach.call(body.querySelectorAll('.xm-fb-item'), function(btn){
+            btn.addEventListener('click', function(){
+              var e = data[Number(btn.getAttribute('data-i'))];
+              if (e.type === 'dir') load(path ? (path + '/' + e.name) : e.name);
+              else openFile(e);
+            });
+          });
+        }).catch(function(er){
+          if (er && er.status === 403 && !state.token){
+            body.innerHTML = '<div class="xm-empty">GitHub 匿名接口已限流，请稍后再试或连接 Token。</div>';
+          } else {
+            body.innerHTML = '<div class="xm-empty">读取失败：' + esc(ghErrText(er)) + '</div>';
+          }
+        });
+      }
+      upBtn.addEventListener('click', function(){
+        if (!path) return;
+        var parts = path.split('/'); parts.pop();
+        load(parts.join('/'));
+      });
+      load('');
+    });
+    return d;
+  }
+
+  /* ---------- 我的作品：卡片（封面图 + 文字 + 链接） ---------- */
   function svgCover(glyph, sub, c1, c2){
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">' +
       '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
@@ -1270,72 +1779,332 @@ window.XM_COVERS = {
       '</svg>';
     return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
-  function worksData(){
-    var covers = window.XM_COVERS || {};
+  var FALLBACK_COVER = '';
+  function defaultWorks(){
     return [
       {
-        year: '2026', tags: ['个人官网', '明暗主题', '响应式'],
+        id: 'd-site', builtin: true, year: '2026', tags: ['个人官网', '明暗主题', '响应式'],
         title: '纪新明 · 个人站',
         desc: '汽车内外饰工程师个人官网：深浅色主题切换、规格卡首屏、项目时间线与技能标签，纯静态单文件部署在 GitHub Pages，绑定自定义域名并强制 HTTPS。',
-        cover: covers.site || svgCover('站', 'Personal Site', '#c2410c', '#7c2d12'),
-        kind: '在线作品', link: { href: 'https://www.xinmingji.com/', label: '查看线上站点 →' }
+        cover: 'builtin:site', kind: '在线作品',
+        link: { href: 'https://www.xinmingji.com/', label: '查看线上站点 →' }
       },
       {
-        year: '2026', tags: ['静态站点', '单文件', 'GitHub Pages'],
+        id: 'd-aurora', builtin: true, year: '2026', tags: ['静态站点', '单文件', 'GitHub Pages'],
         title: '极光落地页 Aurora',
         desc: '深色极光风格的单文件落地页：零依赖、滚动渐显、浏览器窗口预览与响应式布局，用于验证静态站点从本地到线上的完整部署流程。',
-        cover: covers.aurora || svgCover('A', 'Aurora Landing', '#0f766e', '#312e81'),
-        kind: '演示作品', note: '静态演示作品'
+        cover: 'builtin:aurora', kind: '演示作品', note: '静态演示作品'
       },
       {
-        year: '2026', tags: ['中文文档', 'GitHub', '从入门到进阶'],
+        id: 'd-guide', builtin: true, year: '2026', tags: ['中文文档', 'GitHub', '从入门到进阶'],
         title: 'GitHub 全面使用指南',
         desc: '18 章 + 2 个附录的中文 GitHub 手册：从账号创建、仓库与提交、分支合并，到 Actions、Pages 自定义域名与安全设置，适合边做边查。',
-        cover: svgCover('书', 'GitHub Guide', '#1d4ed8', '#1e3a8a'),
-        kind: '文档作品', note: '离线文档 · 32 KB'
+        cover: svgCover('书', 'GitHub Guide', '#1d4ed8', '#1e3a8a'), kind: '文档作品', note: '离线文档 · 32 KB'
       },
       {
-        year: '2026', tags: ['登录态', '左侧导航', 'GitHub 实时数据'],
+        id: 'd-ws', builtin: true, year: '2026', tags: ['登录态', '左侧导航', 'GitHub 实时同步'],
         title: '个人工作台 · 本站模块',
-        desc: '登录后的个人空间：左侧导航在「我的仓库」与「我的作品」之间切换；仓库列表实时读取 GitHub 公开接口并按最近更新排序，支持搜索与刷新。',
-        cover: svgCover('台', 'Personal Workspace', '#7c3aed', '#4c1d95'),
-        kind: '本站模块', link: { pane: 'repos', label: '进入工作台 →' }
+        desc: '登录后的个人空间：左侧导航在「我的仓库」与「我的作品」之间切换；仓库可站内新建/编辑/删除并与 GitHub 同步，作品支持上传本地封面图、描述与跳转链接。',
+        cover: svgCover('台', 'Personal Workspace', '#7c3aed', '#4c1d95'), kind: '本站模块',
+        link: { pane: 'repos', label: '进入工作台 →' }
       }
     ];
+  }
+  function resolveCover(c){
+    if (!c) return FALLBACK_COVER || (FALLBACK_COVER = svgCover('图', 'Work', '#475569', '#1e293b'));
+    if (c.indexOf('builtin:') === 0){
+      var k = c.slice(8), covers = window.XM_COVERS || {};
+      if (k === 'site') return covers.site || svgCover('站', 'Personal Site', '#c2410c', '#7c2d12');
+      if (k === 'aurora') return covers.aurora || svgCover('A', 'Aurora Landing', '#0f766e', '#312e81');
+      return FALLBACK_COVER || (FALLBACK_COVER = svgCover('图', 'Work', '#475569', '#1e293b'));
+    }
+    return c;
+  }
+  function readLocalWorks(){
+    try {
+      var arr = JSON.parse(localStorage.getItem(LOCAL_WORKS_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+  function saveLocalWorks(arr){
+    var ok = lsSet(LOCAL_WORKS_KEY, JSON.stringify(arr));
+    if (!ok) toast('本机存储空间不足，无法保存（可连接 GitHub 发布到全站）');
+    return ok;
+  }
+  function worksList(){
+    return (state.works.server || defaultWorks()).concat(state.works.local || []);
+  }
+  function loadWorks(){
+    if (state.works.loading) return;
+    state.works.loading = true;
+    fetch('works.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(j){
+        state.works.server = (j && Array.isArray(j.works)) ? j.works : null;
+      })
+      .catch(function(){
+        state.works.server = null;
+      })
+      .then(function(){
+        state.works.loaded = true;
+        state.works.loading = false;
+        renderWorks();
+        renderSide();
+      });
   }
   function renderWorks(){
     var grid = $('xmWorksGrid');
     if (!grid) return;
-    if (grid.getAttribute('data-done') === '1') return;
-    grid.innerHTML = worksData().map(function(w){
+    var list = worksList();
+    var wc = $('xmSideWorkCount');
+    if (wc) wc.textContent = String(list.length);
+    if (!list.length){
+      grid.innerHTML = '<div class="xm-empty">还没有作品，点击上方「＋ 添加作品」，上传封面图并写下描述与链接。</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(w){
+      var tags = (w.tags || []).map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('');
       var foot = '';
       if (w.link && w.link.href){
-        foot = '<a class="xm-work-link" href="' + esc(w.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(w.link.label) + '</a>';
+        foot = '<a class="xm-work-link" href="' + esc(w.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(w.link.label || '查看详情 →') + '</a>';
       } else if (w.link && w.link.pane){
-        foot = '<button class="xm-work-link" type="button" data-goto-pane="' + esc(w.link.pane) + '">' + esc(w.link.label) + '</button>';
+        foot = '<button class="xm-work-link" type="button" data-goto-pane="' + esc(w.link.pane) + '">' + esc(w.link.label || '进入 →') + '</button>';
       } else {
         foot = '<span class="xm-work-note">' + esc(w.note || '') + '</span>';
       }
+      var badge = w.local ? '<span class="xm-work-local">仅本机</span>' : (w.id === 'd-site' || w.builtin ? '' : '');
       return '' +
-        '<article class="xm-work">' +
+        '<article class="xm-work" data-work-id="' + esc(w.id || '') + '">' +
           '<div class="xm-work-cover">' +
-            '<img src="' + w.cover + '" alt="' + esc(w.title) + ' 封面" loading="lazy">' +
-            '<span class="xm-work-year">' + esc(w.year) + '</span>' +
+            '<img src="' + esc(resolveCover(w.cover)) + '" alt="' + esc(w.title) + ' 封面" loading="lazy" data-fallback="0">' +
+            '<span class="xm-work-year">' + esc(w.year || '') + '</span>' +
+            badge +
+            '<button class="xm-work-del" type="button" data-work-del="' + esc(w.id || '') + '" title="删除作品" aria-label="删除作品">×</button>' +
           '</div>' +
           '<div class="xm-work-body">' +
-            '<div class="xm-work-tags">' + w.tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
+            '<div class="xm-work-tags">' + tags + '</div>' +
             '<h3>' + esc(w.title) + '</h3>' +
-            '<p>' + esc(w.desc) + '</p>' +
+            '<p>' + esc(w.desc || '') + '</p>' +
           '</div>' +
           '<div class="xm-work-foot">' +
-            '<span class="xm-work-kind">' + esc(w.kind) + '</span>' + foot +
+            '<span class="xm-work-kind">' + esc(w.kind || '作品') + '</span>' + foot +
           '</div>' +
         '</article>';
     }).join('');
-    grid.setAttribute('data-done', '1');
     Array.prototype.forEach.call(grid.querySelectorAll('[data-goto-pane]'), function(btn){
       btn.addEventListener('click', function(){ switchPane(btn.getAttribute('data-goto-pane')); });
     });
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-work-del]'), function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-work-del');
+        var list2 = worksList();
+        for (var i = 0; i < list2.length; i++){
+          if (list2[i].id === id){ deleteWork(list2[i]); return; }
+        }
+      });
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('img[data-fallback="0"]'), function(img){
+      img.addEventListener('error', function(){
+        img.setAttribute('data-fallback', '1');
+        img.src = FALLBACK_COVER || (FALLBACK_COVER = svgCover('图', 'Work', '#475569', '#1e293b'));
+      });
+    });
+  }
+
+  /* ---------- 作品：发布 / 删除（GitHub 持久化，未连接则本机保存） ---------- */
+  function cleanWorks(list){
+    return list.map(function(w){
+      var o = { id: w.id, year: w.year || '', tags: w.tags || [], title: w.title, desc: w.desc || '', cover: w.cover, kind: w.kind || '作品' };
+      if (w.note) o.note = w.note;
+      if (w.link && w.link.href) o.link = { href: w.link.href, label: w.link.label || '查看详情 →' };
+      if (w.link && w.link.pane) o.link = { pane: w.link.pane, label: w.link.label || '进入 →' };
+      return o;
+    });
+  }
+  function saveWorksFile(list, message){
+    var url = GH_API + '/repos/' + WORK_REPO + '/contents/works.json';
+    return ghApi('GET', url)
+      .then(function(d){ return (d && d.sha) || null; }, function(err){ if (err && err.status === 404) return null; throw err; })
+      .then(function(sha){
+        var body = { message: message, content: b64enc(JSON.stringify({ works: cleanWorks(list) }, null, 2)) };
+        if (sha) body.sha = sha;
+        return ghApi('PUT', url, body);
+      });
+  }
+  function deleteRepoFile(path, message){
+    var url = GH_API + '/repos/' + WORK_REPO + '/contents/' + path;
+    return ghApi('GET', url)
+      .then(function(d){ return ghApi('DELETE', url, { message: message, sha: d.sha }); })
+      .catch(function(){ /* 忽略：文件可能已不存在 */ });
+  }
+  function publishWork(work, coverB64){
+    var id = 'w' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+    work.id = id;
+    var chain = Promise.resolve();
+    if (coverB64){
+      work.cover = 'works/' + id + '.jpg';
+      chain = ghApi('PUT', GH_API + '/repos/' + WORK_REPO + '/contents/works/' + id + '.jpg', {
+        message: 'Add work image: ' + work.title, content: coverB64
+      });
+    } else {
+      work.cover = svgCover((work.title || '作').charAt(0), 'Work', '#475569', '#7c2d12');
+    }
+    return chain.then(function(){
+      var list = worksList().concat([work]);
+      // 只把服务端作品（默认或 works.json）写回，不含本机作品
+      var serverList = (state.works.server || defaultWorks()).concat([work]);
+      return saveWorksFile(serverList, 'Add work: ' + work.title).then(function(){
+        state.works.server = serverList;
+        return list;
+      });
+    });
+  }
+  function unpublishWork(w){
+    var serverList = state.works.server || defaultWorks();
+    var next = serverList.filter(function(x){ return x.id !== w.id; });
+    return saveWorksFile(next, 'Remove work: ' + w.title).then(function(){
+      state.works.server = next;
+      if (w.cover && w.cover.indexOf('works/') === 0) return deleteRepoFile(w.cover, 'Delete work image: ' + w.title);
+    });
+  }
+  function deleteWork(w){
+    if (w.local){
+      var arr = (state.works.local || []).filter(function(x){ return x.id !== w.id; });
+      state.works.local = arr;
+      localStorage.setItem(LOCAL_WORKS_KEY, JSON.stringify(arr));
+      renderWorks(); renderSide();
+      toast('已删除本机作品');
+      return;
+    }
+    if (!state.token){ toast('请先连接 GitHub 再删除作品'); openGhDialog(); return; }
+    dialog(dlgHead('Remove Work', '删除作品', '确定要删除「<b>' + esc(w.title) + '</b>」吗？删除后会从所有访客的页面移除。') +
+      '<p class="xm-err" id="xmWorkDelErr" hidden></p>' +
+      '<div class="xm-modal-foot"><button type="button" class="xm-btn-ghost" data-close>取消</button>' +
+        '<button type="button" class="xm-btn-primary is-danger" id="xmWorkDelBtn">确认删除</button></div>',
+      false, function(wrap, close){
+        var btn = wrap.querySelector('#xmWorkDelBtn'), err = wrap.querySelector('#xmWorkDelErr');
+        btn.addEventListener('click', function(){
+          btn.disabled = true; btn.textContent = '删除中…'; setErr(err, '');
+          unpublishWork(w).then(function(){
+            close(); renderWorks(); renderSide();
+            toast('作品已删除（约 1 分钟后全站生效）');
+          }).catch(function(er){
+            btn.disabled = false; btn.textContent = '确认删除';
+            setErr(err, ghErrText(er));
+          });
+        });
+      });
+  }
+  function openAddWorkDialog(){
+    var yearNow = String(new Date().getFullYear());
+    dialog(dlgHead('New Work', '添加作品',
+      '上传本地封面图，填写文字说明与跳转链接。' + (state.token
+        ? '当前已连接 GitHub：保存后会发布到站点（写入仓库 <b>works.json</b> 与 <b>works/</b> 目录），约 1 分钟后全站生效。'
+        : '当前未连接 GitHub：作品只会保存在本机浏览器；在左侧「连接 GitHub」后可发布到全站。')) +
+      '<form id="xmWorkForm" novalidate>' +
+      '<label class="xm-field" for="xmWorkTitle"><span>标题 *</span>' +
+        '<input id="xmWorkTitle" maxlength="40" placeholder="例如：我的车机界面设计" autocomplete="off"></label>' +
+      '<label class="xm-field" for="xmWorkDesc"><span>描述 *</span>' +
+        '<textarea id="xmWorkDesc" maxlength="220" placeholder="一两句话介绍这个作品…"></textarea></label>' +
+      '<div class="xm-form-row">' +
+        '<label class="xm-field" for="xmWorkLink"><span>跳转链接（可选）</span>' +
+          '<input id="xmWorkLink" type="url" placeholder="https://…" autocomplete="off"></label>' +
+        '<label class="xm-field" for="xmWorkYear"><span>年份</span>' +
+          '<input id="xmWorkYear" maxlength="8" value="' + yearNow + '"></label>' +
+      '</div>' +
+      '<div class="xm-form-row">' +
+        '<label class="xm-field" for="xmWorkTags"><span>标签（逗号分隔，可选）</span>' +
+          '<input id="xmWorkTags" placeholder="静态站点, 设计" autocomplete="off"></label>' +
+        '<label class="xm-field" for="xmWorkLinkLabel"><span>链接文字（可选）</span>' +
+          '<input id="xmWorkLinkLabel" maxlength="20" placeholder="查看详情 →"></label>' +
+      '</div>' +
+      '<label class="xm-field" for="xmWorkFile"><span>封面图（本地图片，自动裁剪为 16:10）</span>' +
+        '<input id="xmWorkFile" type="file" accept="image/*"></label>' +
+      '<div class="xm-work-preview" id="xmWorkPreview" hidden><img alt="封面预览"></div>' +
+      '<p class="xm-err" id="xmWorkErr" hidden></p>' +
+      '<div class="xm-modal-foot"><button type="button" class="xm-btn-ghost" data-close>取消</button>' +
+        '<button type="submit" class="xm-btn-primary" id="xmWorkSave">' + (state.token ? '发布到 GitHub' : '保存到本机') + '</button></div>' +
+      '</form>',
+      true, function(wrap, close){
+        var form = wrap.querySelector('#xmWorkForm');
+        var btn = wrap.querySelector('#xmWorkSave'), err = wrap.querySelector('#xmWorkErr');
+        var fileInp = wrap.querySelector('#xmWorkFile'), preview = wrap.querySelector('#xmWorkPreview');
+        var coverB64 = null;
+        fileInp.addEventListener('change', function(){
+          var f = fileInp.files && fileInp.files[0];
+          coverB64 = null;
+          if (!f){ preview.hidden = true; preview.innerHTML = ''; return; }
+          if (!/^image\//.test(f.type)){ setErr(err, '请选择图片文件'); fileInp.value = ''; return; }
+          if (f.size > 8 * 1024 * 1024){ setErr(err, '图片过大（请小于 8MB）'); fileInp.value = ''; return; }
+          var fr = new FileReader();
+          fr.onload = function(){
+            var img = new Image();
+            img.onload = function(){
+              var W = 640, H = 400, c = document.createElement('canvas');
+              c.width = W; c.height = H;
+              var g = c.getContext('2d');
+              g.fillStyle = '#111'; g.fillRect(0, 0, W, H);
+              var r = Math.max(W / img.width, H / img.height);
+              var w = img.width * r, h = img.height * r;
+              g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+              var dataUrl = c.toDataURL('image/jpeg', 0.82);
+              coverB64 = dataUrl.split(',')[1];
+              preview.hidden = false;
+              preview.innerHTML = '<img alt="封面预览" src="' + dataUrl + '">';
+              setErr(err, '');
+            };
+            img.onerror = function(){ setErr(err, '图片无法解析，请换一张'); };
+            img.src = fr.result;
+          };
+          fr.onerror = function(){ setErr(err, '读取图片失败'); };
+          fr.readAsDataURL(f);
+        });
+
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          var title = (wrap.querySelector('#xmWorkTitle').value || '').trim();
+          var desc = (wrap.querySelector('#xmWorkDesc').value || '').trim();
+          var link = (wrap.querySelector('#xmWorkLink').value || '').trim();
+          var linkLabel = (wrap.querySelector('#xmWorkLinkLabel').value || '').trim();
+          var year = (wrap.querySelector('#xmWorkYear').value || '').trim();
+          var tagsRaw = (wrap.querySelector('#xmWorkTags').value || '').trim();
+          if (!title){ setErr(err, '请填写作品标题'); return; }
+          if (!desc){ setErr(err, '请填写作品描述'); return; }
+          if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+          var tags = tagsRaw ? tagsRaw.split(/[,，]/).map(function(t){ return t.trim(); }).filter(Boolean).slice(0, 6) : [];
+          var work = { id: '', year: year || yearNow, tags: tags, title: title, desc: desc, kind: '作品' };
+          if (link) work.link = { href: link, label: linkLabel || '查看详情 →' };
+          btn.disabled = true; btn.textContent = '保存中…'; setErr(err, '');
+
+          if (state.token){
+            btn.textContent = '发布中…';
+            publishWork(work, coverB64).then(function(list){
+              btn.disabled = false;
+              close();
+              renderWorks(); renderSide();
+              toast('作品已发布到 GitHub，约 1 分钟后全站生效');
+            }).catch(function(er){
+              btn.disabled = false; btn.textContent = '发布到 GitHub';
+              setErr(err, '发布失败：' + ghErrText(er));
+            });
+          } else {
+            work.id = 'l' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+            work.local = true;
+            work.cover = coverB64 ? ('data:image/jpeg;base64,' + coverB64) : svgCover((title || '作').charAt(0), 'Work', '#475569', '#7c2d12');
+            var arr = (state.works.local || []).concat([work]);
+            var ok = saveLocalWorks(arr);
+            btn.disabled = false;
+            if (!ok){ btn.textContent = '保存到本机'; return; }
+            state.works.local = arr;
+            close();
+            renderWorks(); renderSide();
+            toast('已保存到本机浏览器（连接 GitHub 后可发布到全站）');
+          }
+        });
+      });
   }
 
   /* ---------- 路由（#/workspace/repos | #/workspace/works） ---------- */
@@ -1381,10 +2150,18 @@ window.XM_COVERS = {
       try { sessionStorage.removeItem(REPO_CACHE_KEY); } catch(e){}
       loadRepos(true);
     });
+    $('xmRepoNew').addEventListener('click', openNewRepoDialog);
+    $('xmWorkAdd').addEventListener('click', openAddWorkDialog);
+    $('xmGhBtn').addEventListener('click', function(){
+      if (state.token) openGhDialog(); else openGhDialog();
+    });
   }
 
   function init(){
     state.session = loadSession();
+    state.token = lsGet(TOKEN_KEY, '') || '';
+    state.ghLogin = lsGet(GH_LOGIN_KEY, '') || '';
+    state.works.local = readLocalWorks();
     renderNav();
     bind();
     window.addEventListener('hashchange', onHash);
