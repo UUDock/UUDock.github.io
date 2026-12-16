@@ -925,15 +925,15 @@ html[data-theme="dark"] .xm-repo-owner.is-private{color:#ff8a7a;border-color:col
       <button class="xm-x" id="xmLoginClose" type="button" aria-label="关闭登录弹窗">×</button>
     </div>
     <h3 id="xmLoginTitle">登录个人工作台</h3>
-    <p class="xm-modal-sub">演示登录：账号仅保存在当前浏览器，不会发送到任何服务器。登录后可进入「我的仓库」与「我的作品」。</p>
+    <p class="xm-modal-sub">登录后可进入「我的仓库」与「我的作品」。会话保存在当前浏览器，不会发送到任何服务器。</p>
     <form id="xmLoginForm" autocomplete="off" novalidate>
       <label class="xm-field" for="xmLoginUser">
-        <span>用户名</span>
-        <input id="xmLoginUser" name="user" type="text" maxlength="24" placeholder="例如 UUDock" required>
+        <span>账号</span>
+        <input id="xmLoginUser" name="user" type="text" maxlength="24" placeholder="请输入账号" required>
       </label>
       <label class="xm-field" for="xmLoginPass">
         <span>密码</span>
-        <input id="xmLoginPass" name="pass" type="password" maxlength="64" placeholder="任意内容即可（仅作演示）" required>
+        <input id="xmLoginPass" name="pass" type="password" maxlength="64" placeholder="请输入密码" required>
       </label>
       <p class="xm-err" id="xmLoginErr" hidden></p>
       <div class="xm-modal-foot">
@@ -952,7 +952,7 @@ html[data-theme="dark"] .xm-repo-owner.is-private{color:#ff8a7a;border-color:col
       <div class="xm-side-card">
         <span class="xm-avatar big" id="xmSideAvatar" aria-hidden="true">U</span>
         <div>
-          <div class="xm-side-name" id="xmSideName">UUDock</div>
+          <div class="xm-side-name" id="xmSideName">1499937035</div>
           <div class="xm-side-sub">已登录 · 本地会话</div>
         </div>
       </div>
@@ -1035,6 +1035,8 @@ window.XM_COVERS = {
   var GH_API = window.XM_GH_API || 'https://api.github.com';
   var WORK_REPO = 'UUDock/UUDock.github.io';
   var ORG = 'UUDock';
+  var LOGIN_NAME = '1499937035';
+  var LOGIN_PASS = '.251314.12345Mm';
   var OWNERS = [
     { name: 'UUDock', type: '组织' },
     { name: 'Mr-oneuserload-rain', type: '个人' }
@@ -1055,8 +1057,10 @@ window.XM_COVERS = {
     });
   }
   function loadSession(){
-    try { var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); return (s && s.name) ? s : null; }
-    catch(e){ return null; }
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      return (s && s.name === LOGIN_NAME) ? s : null;
+    } catch(e){ return null; }
   }
   function saveSession(s){
     try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch(e){}
@@ -1247,10 +1251,15 @@ window.XM_COVERS = {
     if (e) e.preventDefault();
     var name = ($('xmLoginUser').value || '').trim();
     var pass = $('xmLoginPass').value || '';
-    if (!name){ setLoginErr('请输入用户名'); $('xmLoginUser').focus(); return; }
-    if (name.length > 24){ setLoginErr('用户名最多 24 个字符'); return; }
-    if (!pass){ setLoginErr('请输入密码（任意内容即可，仅作演示）'); $('xmLoginPass').focus(); return; }
-    state.session = { name: name, at: Date.now() };
+    if (!name){ setLoginErr('请输入账号'); $('xmLoginUser').focus(); return; }
+    if (!pass){ setLoginErr('请输入密码'); $('xmLoginPass').focus(); return; }
+    if (name !== LOGIN_NAME || pass !== LOGIN_PASS){
+      setLoginErr('账号或密码错误，请重试');
+      $('xmLoginPass').value = '';
+      $('xmLoginPass').focus();
+      return;
+    }
+    state.session = { name: LOGIN_NAME, at: Date.now() };
     saveSession(state.session);
     closeLogin();
     renderNav();
