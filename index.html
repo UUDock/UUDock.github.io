@@ -365,15 +365,6 @@ body:not(.is-authed) [data-auth-write]{display:none !important;}
 .kg-group-list .note-item.active{background:var(--accent-soft);color:var(--ink);border-left-color:var(--accent);font-weight:600;}
 .kg-group-list .note-title{font-size:13.5px;line-height:1.55;overflow-wrap:anywhere;}
 .kg-group-list .note-date{font-size:10.5px;color:var(--muted);font-family:var(--mono);flex:0 0 auto;}
-.kg-authbar{
-  margin:auto 16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);
-  display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);line-height:1.6;
-}
-.kg-authbar .btn{align-self:flex-start;}
-.kg-state{display:inline-flex;align-items:center;gap:6px;}
-.kg-state .dot{width:6px;height:6px;border-radius:50%;background:var(--muted);flex:0 0 auto;}
-.kg-state.is-on{color:var(--ink);}
-.kg-state.is-on .dot{background:#16a34a;}
 .kg-main{padding:40px clamp(22px,5vw,72px) 90px;max-width:920px;min-width:0;}
 .kg-crumb{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap;}
 .kg-mode{margin-left:4px;}
@@ -388,7 +379,6 @@ body:not(.is-authed) [data-auth-write]{display:none !important;}
   .kg{grid-template-columns:1fr;}
   .kg-side{position:static;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:16px 0 14px;gap:10px;}
   .kg-nav{max-height:46vh;overflow-y:auto;}
-  .kg-authbar{margin:4px 16px 0;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;}
   .kg-main{padding:24px 18px 70px;}
   .reader-title{font-size:21px;}
   .reader-empty{min-height:280px;}
@@ -618,10 +608,6 @@ body.home-mode .toast{bottom:70px;}
         <div class="note-count" id="noteCount" aria-live="polite"></div>
       </div>
       <nav class="kg-nav" id="noteList" aria-label="笔记目录"></nav>
-      <div class="kg-authbar">
-        <span class="kg-state" id="kgState"><span class="dot"></span><span id="kgStateText">只读模式 · 登录后可编辑</span></span>
-        <button class="btn small ghost" id="sideAuthBtn" type="button">登录</button>
-      </div>
     </aside>
     <div class="kg-main">
       <article class="kg-article" id="noteReader" aria-live="polite"></article>
@@ -1086,11 +1072,6 @@ function applyAuthUI(){
     btn.textContent = authed ? '退出登录' : '登录';
     btn.setAttribute('title', authed ? '退出登录，回到只读模式' : '登录后可编辑内容');
   }
-  var stateEl = $('kgState'), stateText = $('kgStateText');
-  if (stateEl) stateEl.classList.toggle('is-on', authed);
-  if (stateText) stateText.textContent = authed ? '已登录 · 可编辑' : '只读模式 · 登录后可编辑';
-  var sb = $('sideAuthBtn');
-  if (sb) sb.textContent = authed ? '退出登录' : '登录';
 }
 function openLogin(){
   loginLastFocus = document.activeElement;
@@ -1138,7 +1119,6 @@ function logout(){
   toast('已退出登录，当前为只读模式');
 }
 $('authBtn').addEventListener('click', function(){ if (isAuthed()) logout(); else openLogin(); });
-$('sideAuthBtn').addEventListener('click', function(){ if (isAuthed()) logout(); else openLogin(); });
 $('loginSubmit').addEventListener('click', submitLogin);
 $('loginCancel').addEventListener('click', closeLogin);
 $('loginClose').addEventListener('click', closeLogin);
