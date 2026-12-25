@@ -318,7 +318,6 @@ body.home-mode .auth-btn{background:rgba(255,255,255,.55);border-color:rgba(35,3
 body.home-mode .auth-btn:hover{color:#c2410c;border-color:rgba(194,65,12,.4);}
 @media (max-width:380px){.auth-btn{padding:6px 9px;font-size:12px;}}
 body:not(.is-authed) [data-auth-write]{display:none !important;}
-.login-tip{font-size:12.5px;color:var(--muted);line-height:1.75;margin:0 0 14px;}
 .field input[type="password"]{
   width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;
   background:var(--panel);color:var(--ink);font:inherit;font-size:14px;
@@ -897,14 +896,13 @@ body.home-mode .toast{bottom:70px;}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <p class="login-tip">页面默认只读展示。登录后可新增、编辑、删除笔记 / 作品 / 照片，并可导入、恢复示例数据。登录状态保存在本机浏览器中。</p>
     <div class="field">
       <label for="loginUser">账号</label>
-      <input type="text" id="loginUser" autocomplete="username" placeholder="请输入账号">
+      <input type="text" id="loginUser" autocomplete="off" placeholder="请输入账号">
     </div>
     <div class="field">
       <label for="loginPass">密码</label>
-      <input type="password" id="loginPass" autocomplete="current-password" placeholder="请输入密码">
+      <input type="password" id="loginPass" autocomplete="off" placeholder="请输入密码">
     </div>
     <p class="form-error" id="loginError" role="alert" hidden></p>
     <div class="modal-actions">
@@ -931,7 +929,6 @@ body.home-mode .toast{bottom:70px;}
   <div class="wrap foot">
     <span>© 2026 Mr Audiie · 汽车内外饰产品开发</span>
     <span class="foot-right">
-      <span class="mono">Single HTML · 数据保存在本机浏览器</span>
       <span class="foot-links">
         <button type="button" class="link-btn" id="exportData" title="把笔记、作品、照片导出为 JSON 备份">导出数据</button>
         <button type="button" class="link-btn" id="importData" title="从 JSON 备份恢复" data-auth-write>导入数据</button>
@@ -1103,8 +1100,8 @@ function openLogin(){
   showLoginError('');
   $('loginPass').value = '';
   var u = $('loginUser');
-  if (!u.value) u.value = LOGIN_USER;
-  setTimeout(function(){ (u.value ? $('loginPass') : u).focus(); }, 30);
+  u.value = '';
+  setTimeout(function(){ u.focus(); }, 30);
 }
 function closeLogin(){
   if (!loginMask.classList.contains('open')) return;
